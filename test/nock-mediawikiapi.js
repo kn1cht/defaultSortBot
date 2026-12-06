@@ -1,6 +1,6 @@
 'use strict';
 
-const assert = require('power-assert');
+const assert = require('node:assert');
 const config = require('config'); // NODE_ENV=test
 const querystring = require('querystring');
 

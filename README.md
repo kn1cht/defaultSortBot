@@ -1,4 +1,4 @@
-# defaultSortBot [![Greenkeeper badge](https://badges.greenkeeper.io/kn1cht/defaultSortBot.svg)](https://greenkeeper.io/)
+# defaultSortBot
 
 Add **Japanese**
 [sort key](https://ja.wikipedia.org/wiki/Help:%E3%82%AB%E3%83%86%E3%82%B4%E3%83%AA#.E3.82.BD.E3.83.BC.E3.83.88.E3.82.AD.E3.83.BC)
@@ -25,6 +25,7 @@ Set your config in default.yaml before run defaultSortBot.
 
 - server: your mediawiki server domain.
 - path: relative path for the directory contains `api.php`.
+- protocol: `http` or `https`. **Note:** current versions connect via HTTPS when `protocol` is omitted. If you upgraded from an older version and your wiki only supports HTTP, add `protocol: http` explicitly, otherwise the bot can no longer connect.
 - username: username for mediawiki bot account.
 - password: password for mediawiki bot account.
 - namespaces : [namespace](https://www.mediawiki.org/wiki/Manual:Namespace/ja) to process.

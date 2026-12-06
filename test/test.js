@@ -1,6 +1,6 @@
 'use strict';
 
-const assert = require('power-assert');
+const assert = require('node:assert');
 const nock = require('nock');
 const rewire = require('rewire');
 

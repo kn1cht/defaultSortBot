@@ -26,8 +26,8 @@ function getPagesInNs(bot, nsId) {
     aplimit     : 'max'
   };
   return new Promise((resolve) => {
-    bot.api.call(params, (info) => {
-      resolve(info && info.allpages ? info.allpages : []);
+    bot.api.call(params, (err, info) => {
+      resolve(!err && info && info.allpages ? info.allpages : []);
     }, 'GET');
   });
 }
@@ -35,21 +35,21 @@ function getPagesInNs(bot, nsId) {
 function main() {
   return (async() => {
     await new Promise((resolve, reject) => {
-      bot.api.call({ action : 'login', lgname : config.username, lgpassword : config.password }, (info) => {
-        if (!info) { return reject(new Error('Login failed: empty response')); }
+      bot.api.call({ action : 'login', lgname : config.username, lgpassword : config.password }, (err, info) => {
+        if (err || !info) { return reject(err || new Error('Login failed: empty response')); }
         if (info.result === 'Success') { return resolve(info); }
         if (info.result !== 'NeedToken') { return reject(new Error('Login failed: ' + info.result)); }
 
-        bot.api.call({ action : 'login', lgname : config.username, lgpassword : config.password, lgtoken : info.token }, (info2) => {
-          if (info2 && info2.result === 'Success') { resolve(info2); }
-          else { reject(new Error('Login failed: ' + (info2 ? info2.result : 'unknown'))); }
+        bot.api.call({ action : 'login', lgname : config.username, lgpassword : config.password, lgtoken : info.token }, (err2, info2) => {
+          if (!err2 && info2 && info2.result === 'Success') { resolve(info2); }
+          else { reject(err2 || new Error('Login failed: ' + (info2 ? info2.result : 'unknown'))); }
         }, 'POST');
       }, 'POST');
     });
     for (const ns of config.namespaces) {
       const allpage = await getPagesInNs(bot, ns.id);
       for (const page of allpage) {
-        let pageData = await new Promise((resolve) => bot.getArticle(page.title, resolve));
+        let pageData = await new Promise((resolve, reject) => bot.getArticle(page.title, (err, content) => err ? reject(err) : resolve(content)));
         const pageTitle = (page.title.indexOf(ns.prefix + ':') >= 0) ? page.title.substr(ns.prefix.length + 1) : page.title;
         let editSummary = 'Bot: Add DEFAULTSORT ';
 
@@ -65,9 +65,9 @@ function main() {
         pageData += '\n{{DEFAULTSORT: ' + reading + '}}';
         editSummary += reading;
         await new Promise((resolve, reject) => {
-          bot.edit(page.title, pageData, editSummary, (data) => {
-            if (data && data.result === 'Success') { resolve(data); }
-            else { reject(new Error('Edit failed')); }
+          bot.edit(page.title, pageData, editSummary, (err, data) => {
+            if (!err && data && data.result === 'Success') { resolve(data); }
+            else { reject(err || new Error('Edit failed')); }
           });
         });
         console.info('Edited ' + page.title + '/ ' + editSummary);
