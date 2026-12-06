@@ -25,6 +25,7 @@ Set your config in default.yaml before run defaultSortBot.
 
 - server: your mediawiki server domain.
 - path: relative path for the directory contains `api.php`.
+- protocol: `http` or `https`. **Note:** current versions connect via HTTPS when `protocol` is omitted. If you upgraded from an older version and your wiki only supports HTTP, add `protocol: http` explicitly, otherwise the bot can no longer connect.
 - username: username for mediawiki bot account.
 - password: password for mediawiki bot account.
 - namespaces : [namespace](https://www.mediawiki.org/wiki/Manual:Namespace/ja) to process.
