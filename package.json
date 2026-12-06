@@ -4,10 +4,13 @@
   "description": "add DEFAULTSORT automatically to mediawiki articles.",
   "main": "main.js",
   "scripts": {
-    "test": "npm run lint && npm run mocha",
+    "coverage": "NODE_ENV=test c8 mocha",
     "lint": "eslint *.js",
-    "mocha": "NODE_ENV=test mocha --require intelli-espower-loader",
-    "istanbul": "NODE_ENV=test istanbul cover _mocha"
+    "mocha": "NODE_ENV=test mocha",
+    "test": "npm run lint && npm run mocha"
+  },
+  "engines": {
+    "node": ">=22"
   },
   "repository": {
     "type": "git",
@@ -16,31 +19,21 @@
   "author": "kn1cht",
   "license": "MIT",
   "dependencies": {
-    "config": "^4.4.1",
-    "japanese": "^1.1.0",
-    "js-yaml": "^4.3.1",
-    "kuromojin": "^2.0.0",
-    "node-cron": "^2.0.3",
-    "nodemw": "^0.3.5",
-    "unorm": "^1.4.1"
+    "config": "^5.0.1",
+    "japanese": "^1.2.0",
+    "kuromojin": "^3.1.0",
+    "node-cron": "^4.6.0",
+    "nodemw": "^0.27.0",
+    "unorm": "^1.6.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.4",
     "@eslint/js": "^10.0.1",
+    "c8": "^12.0.0",
     "eslint": "^10.0.2",
     "globals": "^17.3.0",
-    "intelli-espower-loader": "^1.0.1",
-    "istanbul": "^0.4.5",
-    "mocha": "^11.7.5",
-    "nock": "^12.0.0",
-    "power-assert": "^1.4.4",
+    "mocha": "^12.0.3",
+    "nock": "^14.0.17",
     "rewire": "^9.0.1"
-  },
-  "overrides": {
-    "serialize-javascript": "^7.0.3",
-    "form-data": "^4.0.0",
-    "qs": "^6.14.1",
-    "tough-cookie": "^5.0.0",
-    "diff": "^8.0.3"
   }
 }

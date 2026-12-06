@@ -1,4 +1,4 @@
-# defaultSortBot [![Greenkeeper badge](https://badges.greenkeeper.io/kn1cht/defaultSortBot.svg)](https://greenkeeper.io/)
+# defaultSortBot
 
 Add **Japanese**
 [sort key](https://ja.wikipedia.org/wiki/Help:%E3%82%AB%E3%83%86%E3%82%B4%E3%83%AA#.E3.82.BD.E3.83.BC.E3.83.88.E3.82.AD.E3.83.BC)

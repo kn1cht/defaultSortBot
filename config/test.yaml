@@ -1,3 +1,4 @@
+protocol: "http"
 server: "fake.server.com"
 path: "/wiki"
 username: "user"
