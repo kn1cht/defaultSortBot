@@ -21,7 +21,7 @@
   "dependencies": {
     "config": "^5.0.1",
     "japanese": "^1.2.0",
-    "js-yaml": "^5.5.1",
+    "js-yaml": "^5.6.0",
     "kuromojin": "^3.1.0",
     "node-cron": "^4.6.0",
     "nodemw": "^0.27.0",
